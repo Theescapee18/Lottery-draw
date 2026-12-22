@@ -1,0 +1,21 @@
+[Unit]
+Description=Campus lottery
+After=network.target
+
+[Service]
+Type=simple
+User=lottery
+Group=lottery
+WorkingDirectory=/opt/lottery-lan
+EnvironmentFile=/etc/lottery.env
+ExecStart=/usr/bin/node /opt/lottery-lan/server/index.js
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=20
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/lottery
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+.git
+**/node_modules
+**/dist
+server/data
+server/cache
+work
+.env
+.env.*
+*.log
+*.sqlite*
+*.bak
